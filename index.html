@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Adventskalender</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a2a3a, #0d161f);
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 { color: #f8b229; margin-bottom: 30px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .door {
+    background: #c0392b;
+    border: 2px dashed #f8b229;
+    border-radius: 10px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+  .door:hover { transform: scale(1.05); background: #e74c3c; }
+  .door.opened { background: #27ae60; border-style: solid; }
+  
+  /* Pop-up Fenster für das Bild */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  .modal-content {
+    background: #fff;
+    color: #333;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 90%;
+    max-height: 90%;
+    text-align: center;
+  }
+  .modal-content img {
+    max-width: 100%;
+    max-height: 65vh;
+    border-radius: 8px;
+  }
+  .close-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+  <h1>🎄 Frohe Adventszeit! 🎄</h1>
+  <div class="grid" id="calendar"></div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modal-title"></h2>
+      <img id="modal-img" src="" alt="Überraschung">
+      <p id="modal-text"></p>
+      <button class="close-btn" onclick="closeModal()">Schließen</button>
+    </div>
+  </div>
+
+<script>
+  // Hier kannst du für jeden Tag einen eigenen Text eintragen:
+  const texte = {
+    1: "Schönen 1. Dezember!",
+    2: "Eine kleine Erinnerung für dich...",
+    // Ergänze hier bei Bedarf die Tage 3 bis 23 nach dem gleichen Muster
+    24: "Frohe Weihnachten! 🎁"
+  };
+
+  // Zufällige Reihenfolge der Türchen
+  const days = Array.from({length: 24}, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+  const calendar = document.getElementById('calendar');
+
+  days.forEach(day => {
+    const door = document.createElement('div');
+    door.className = 'door';
+    door.innerText = day;
+    door.onclick = () => openDoor(day, door);
+    calendar.appendChild(door);
+  });
+
+  function openDoor(day, element) {
+    // Datumssperre: Verhindert verfrühtes Öffnen im Dezember (zum Testen einfach die nächsten 4 Zeilen löschen)
+    const today = new Date();
+    if (today.getMonth() === 11 && today.getDate() < day) {
+      alert("Nicht schummeln! Dieses Türchen öffnet sich erst am " + day + ". Dezember.");
+      return;
+    }
+
+    element.classList.add('opened');
+    document.getElementById('modal-title').innerText = day + ". Dezember";
+    document.getElementById('modal-img').src = "bild" + day + ".jpg";
+    document.getElementById('modal-text').innerText = texte[day] || "";
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
